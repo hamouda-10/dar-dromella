@@ -1,0 +1,630 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #2A0F0D;
+  --cream: #F2E8DA;
+  --cream2: #F8F1E7;
+  --red: #8E2A2C;
+  --red-hover: #7A2224;
+  --dark: #1A0807;
+  --light: #F6EADB;
+  --btn-on-red: #F8EDE3;
+  --u: 1px;
+  --navh: 74px;
+  --font-ruqaa: 'Aref Ruqaa', serif;
+  --font-body: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: none;
+    overflow-x: hidden;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Lenis smooth scroll styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html:not(.in-shop).lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html.in-shop,
+html.in-shop body {
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  height: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(42, 15, 13, 0.35) #F2E8DA;
+}
+
+html.in-shop::-webkit-scrollbar,
+html.in-shop body::-webkit-scrollbar {
+  display: block;
+  width: 8px;
+}
+
+html.in-shop::-webkit-scrollbar-track,
+html.in-shop body::-webkit-scrollbar-track {
+  background: #F2E8DA;
+}
+
+html.in-shop::-webkit-scrollbar-thumb,
+html.in-shop body::-webkit-scrollbar-thumb {
+  background: rgba(42, 15, 13, 0.32);
+  border-radius: 999px;
+}
+
+html.in-shop::-webkit-scrollbar-thumb:hover,
+html.in-shop body::-webkit-scrollbar-thumb:hover {
+  background: rgba(142, 42, 44, 0.7);
+}
+
+.font-ruqaa {
+  font-family: var(--font-ruqaa);
+  letter-spacing: 0 !important;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scroll-story radial backgrounds (exact spec §2) */
+.mh-bg1 {
+  background: radial-gradient(70% 70% at 42% 48%, #F7EFE4 0%, #F2E8DA 55%, #EADCC8 100%);
+}
+
+.mh-bg2 {
+  background: radial-gradient(70% 70% at 42% 52%, #9A3234 0%, #8E2A2C 55%, #7A2224 100%);
+}
+
+.mh-bg3 {
+  background: radial-gradient(70% 70% at 42% 48%, #FBF6EE 0%, #F8F1E7 55%, #EFE3D2 100%);
+}
+
+.mh-bg4 {
+  background: radial-gradient(75% 75% at 40% 55%, #2A120D 0%, #1A0807 60%, #120504 100%);
+}
+
+/* Floor shadow (exact spec §9.4) */
+#shadow {
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(60, 30, 15, 0.42),
+    rgba(60, 30, 15, 0.18) 55%,
+    rgba(60, 30, 15, 0)
+  );
+  filter: blur(6px);
+  border-radius: 50%;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+/* Story layers */
+#bgs,
+#texts {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#bgs {
+  z-index: 0;
+}
+
+canvas#gl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 2;
+  pointer-events: none;
+}
+
+#texts {
+  z-index: 3;
+}
+
+.mh-panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  will-change: transform;
+}
+
+/* Story typography & buttons */
+.mh-h1 {
+  position: absolute;
+  right: calc(46 * var(--u));
+  top: var(--hy);
+  font-family: var(--font-ruqaa);
+  font-weight: 700;
+  font-size: calc(74 * var(--u));
+  line-height: 1.38;
+  white-space: nowrap;
+  text-align: right;
+  margin: 0;
+  letter-spacing: 0;
+  pointer-events: none;
+}
+
+.mh-copy {
+  position: absolute;
+  left: calc(43 * var(--u));
+  bottom: var(--cb);
+  text-align: right;
+  pointer-events: auto;
+}
+
+.mh-copy p {
+  font-family: var(--font-body);
+  font-size: calc(18.5 * var(--u));
+  line-height: 1.72;
+  max-width: calc(390 * var(--u));
+  margin: 0;
+}
+
+.mh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: calc(28 * var(--u));
+  height: calc(54 * var(--u));
+  padding: 0 calc(36 * var(--u));
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: calc(15 * var(--u));
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+  pointer-events: auto;
+}
+
+.mh-btn:hover {
+  background-color: currentColor;
+  color: var(--hov);
+}
+
+.mh-btn-outline-text {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+}
+
+.mh-btn:hover .mh-btn-inner {
+  color: var(--hov);
+}
+
+.mh-btn-filled {
+  background-color: #8E2A2C;
+  border-color: #8E2A2C;
+  color: #F8EDE3;
+}
+
+.mh-btn-filled:hover {
+  background-color: #7A2224;
+  border-color: #7A2224;
+  color: #F8EDE3;
+}
+
+.mh-dash {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: var(--db);
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  pointer-events: auto;
+}
+
+.mh-dash button {
+  width: calc(33 * var(--u));
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.mh-dash button span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  opacity: 0.25;
+  transition: opacity 0.25s ease;
+}
+
+.mh-dash button[data-active="true"] span {
+  opacity: 1;
+}
+
+.mh-chev {
+  position: absolute;
+  left: calc(34 * var(--u));
+  top: var(--cy);
+  width: calc(36 * var(--u));
+  height: calc(48 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0.82;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.mh-chev:hover {
+  opacity: 1;
+  transform: translateX(-3px);
+}
+
+.mh-chat {
+  position: absolute;
+  right: calc(34 * var(--u));
+  bottom: var(--chb);
+  width: calc(53 * var(--u));
+  height: calc(53 * var(--u));
+  border-radius: 50%;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.mh-chat:hover {
+  transform: scale(1.06);
+}
+
+/* Reveal animation for Section 1 (spec §7.5) */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.reveal.is-revealed {
+  animation: mhReveal 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes mhReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Nav styles (exact spec §4 & §10) */
+.mh-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  height: calc(74 * var(--u));
+  background-color: #F2E8DA;
+  color: #2A0F0D;
+  user-select: none;
+}
+
+.mh-nav-rule-r,
+.mh-nav-rule-l {
+  position: absolute;
+  top: calc(72 * var(--u));
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.mh-nav-rule-r {
+  right: calc(43 * var(--u));
+  width: calc(535 * var(--u));
+}
+
+.mh-nav-rule-l {
+  left: calc(43 * var(--u));
+  width: calc(538 * var(--u));
+}
+
+.mh-nav-links-r {
+  position: absolute;
+  right: calc(46 * var(--u));
+  top: calc(22 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(32 * var(--u));
+}
+
+.mh-nav-links-l {
+  position: absolute;
+  left: calc(146 * var(--u));
+  top: calc(22 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(30 * var(--u));
+}
+
+.mh-nav-link {
+  font-family: var(--font-body);
+  font-size: calc(17 * var(--u));
+  font-weight: 500;
+  line-height: 1.4;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0 0 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  opacity: 0.88;
+  transition: opacity 0.2s ease;
+}
+
+.mh-nav-link:hover,
+.mh-nav-link[data-active="true"] {
+  opacity: 1;
+}
+
+.mh-nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s ease;
+}
+
+.mh-nav-link:hover::after,
+.mh-nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.mh-nav-logo {
+  position: absolute;
+  left: 50%;
+  top: calc(7 * var(--u));
+  transform: translateX(-50%);
+  text-align: center;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.mh-nav-logo-title {
+  display: block;
+  font-family: var(--font-ruqaa);
+  font-weight: 700;
+  font-size: calc(34 * var(--u));
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.mh-nav-logo-sub {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(10 * var(--u));
+  margin-top: calc(1 * var(--u));
+  opacity: 0.78;
+  white-space: nowrap;
+}
+
+.mh-nav-icons {
+  position: absolute;
+  left: calc(44 * var(--u));
+  top: calc(22 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(24 * var(--u));
+}
+
+.mh-nav-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.mh-nav-icon-btn:hover {
+  opacity: 0.75;
+  transform: scale(1.05);
+}
+
+.mh-burger {
+  display: none;
+}
+
+/* Mobile & Tablet responsive layout (spec §10: W <= 820 or portrait with W <= 1100) */
+.is-phone .mh-nav {
+  height: 64px;
+}
+
+.is-phone .mh-nav-links-r,
+.is-phone .mh-nav-links-l {
+  display: none;
+}
+
+.is-phone .mh-burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  position: absolute;
+  right: 18px;
+  top: 20px;
+  width: 28px;
+  height: 24px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.is-phone .mh-burger span {
+  display: block;
+  width: 20px;
+  height: 1.6px;
+  background: currentColor;
+}
+
+.is-phone .mh-nav-logo {
+  top: 8px;
+}
+
+.is-phone .mh-nav-logo-title {
+  font-size: clamp(20px, 5.6vw, 27px);
+}
+
+.is-phone .mh-nav-logo-sub {
+  font-size: 8.5px;
+  margin-top: 1px;
+}
+
+.is-phone .mh-nav-icons {
+  left: 18px;
+  top: 20px;
+  gap: 16px;
+}
+
+.is-phone .mh-nav-icon-btn {
+  width: 24px;
+  height: 24px;
+}
+
+.is-phone .mh-nav-rule-r {
+  top: 62px;
+  right: 18px;
+  width: calc(50% - 110px);
+}
+
+.is-phone .mh-nav-rule-l {
+  top: 62px;
+  left: 18px;
+  width: calc(50% - 110px);
+}
+
+.is-phone .mh-h1 {
+  right: 22px;
+  left: auto;
+  font-size: clamp(36px, 10.5vw, 56px);
+  line-height: 1.32;
+}
+
+.is-phone .mh-copy {
+  left: 22px;
+  right: 22px;
+}
+
+.is-phone .mh-copy p {
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: none;
+}
+
+.is-phone .mh-btn {
+  height: 44px;
+  padding: 0 26px;
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+.is-phone .mh-chev {
+  left: 8px;
+  width: 30px;
+  height: 44px;
+}
+
+.is-phone .mh-chat {
+  width: 46px;
+  height: 46px;
+  right: 16px;
+}
+
+.is-phone .mh-dash {
+  gap: 10px;
+}
+
+.is-phone .mh-dash button {
+  width: 24px;
+}
+
+/* Reduced motion (spec §11) */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}
